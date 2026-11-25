@@ -207,6 +207,9 @@
   #lrBody .lr-options label{display:flex;align-items:center;gap:5px;font-size:12px;margin:3px 8px 0 0}#lrBody .lr-options select{width:auto;min-height:36px;margin:0}#lrPracticeStatus{font-size:12px;margin:4px 0;min-height:18px}
   #lrPractice.is-playing .lr-reading{background:#e9f7ee}.lr-ear-cue{font-size:18px;line-height:1.6}.lr-full{margin:16px 0}
 
+  .session-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-basis:100%;font-size:12px;min-width:0}
+  #sessionLogin{font:inherit;min-height:36px;padding:5px 12px;border:1px solid var(--teal);background:#fff;color:var(--teal)}
+  #sessionNote{flex-basis:100%;font-size:12px;margin:0;overflow-wrap:anywhere}#sessionNote:empty{display:none}
 </style>
 </head>
 <body>
@@ -216,6 +219,8 @@
   <header class="app-header">
     <button type="button" class="logo" data-nav="home" aria-label="Hanaseru ホーム">Hanaseru<small>話せる</small></button>
     <div class="nav-controls"><button type="button" data-action="capOpen" id="navCapture">＋伝えたい</button><button type="button" data-pr="catalog" id="navTop30">トップ30</button><button type="button" data-nav="home" id="navHome">ホーム</button><button type="button" id="navToggle" aria-expanded="false" aria-controls="appMenu">☰ メニュー</button></div>
+    <div class="session-bar"><span id="sessionStatus" role="status">ログインを確認中…</span><button type="button" data-action="authEntry" id="sessionLogin">ログイン</button></div>
+    <p id="sessionNote" role="status"></p>
     <nav id="appMenu" aria-label="ハナセルのメニュー" hidden>
       <button type="button" data-nav="home">ホームに戻る</button>
       <button type="button" data-nav="listeningRoute">今日の耳トレ</button>
@@ -392,6 +397,7 @@
     <footer>
       <div id="cloudStatus">☁️ この端末だけに保存（ログイン前）</div>
       <button class="link" data-action="cloud" id="cloudBtn">Google でログインして同期</button>
+      <div class="muted" style="font-size:11px">同じ端末・ブラウザではログイン状態を保持します。Safariとホーム画面アプリは、それぞれ一度ログインが必要な場合があります。ログアウトやブラウザデータ削除後は再ログインしてください。</div>
       <div class="muted" style="font-size:11px">ログインすると既存教材の進捗を同期します。トップ30の進捗は、この端末だけに保存します。</div>
     </footer>
   </section>
@@ -606,7 +612,7 @@
     <textarea id="trInput" rows="3" placeholder="例：（診察室・親へ）熱は高いけど、水分が取れていれば今夜は様子を見て大丈夫です。"></textarea>
     <div class="row" style="margin-top:8px"><button class="ok" data-action="trGo">英語にする</button></div>
     <p class="stat" id="trNote" role="status"></p>
-    <button class="link" id="trLogin" hidden>Googleでログインして英語にする</button>
+    <button class="link" id="trLogin" hidden>Googleでログインして、この文章を英語にする</button>
     <div id="trOut" style="margin-top:10px"></div>
     <div class="bar"><button class="link" data-action="home">← 範囲を選ぶ</button></div>
   </section>
