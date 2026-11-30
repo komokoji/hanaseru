@@ -36,7 +36,7 @@ const BASE=process.env.HANASERU_TEST_URL||'http://127.0.0.1:8087';
  await p.click('#navHome');await p.click('#priorityHome summary');assert.equal(await p.locator('#p30Catalog li').count(),30);
  // Pre-cached course and audio remain available offline after installation.
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(()=>navigator.serviceWorker.controller);
- await p.evaluate(async()=>{const c=await caches.open('hanaseru-v89');const xs=await c.keys();if(!xs.some(x=>x.url.includes('priority-audio.js')))throw Error('priority offline assets missing');});
+ await p.evaluate(async()=>{const c=await caches.open('hanaseru-v90');const xs=await c.keys();if(!xs.some(x=>x.url.includes('priority-audio.js')))throw Error('priority offline assets missing');});
  assert.deepEqual(errors,[]);offline=true;await c.setOffline(true);await p.reload();await p.click('#p30Start');await p.click('[data-pr=heard]');
  await p.waitForFunction(()=>{const a=document.getElementById('hsAudio');return !a.paused&&a.currentTime>0.1;});
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
