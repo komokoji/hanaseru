@@ -193,6 +193,7 @@
   .p30-words{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
   .p30-word{font-size:16px;text-align:left;white-space:normal;max-width:100%}
   .p30-meaning{background:#edf5f2;padding:12px;border-radius:12px}
+  #p30Catalog li{margin:8px 0}#p30Catalog .p30-progress-pick{display:block;width:100%;text-align:left;min-height:56px;padding:12px;background:white;color:var(--ink);border:1px solid var(--line)}#p30Catalog .p30-progress-pick span{display:block}#p30Catalog .p30-progress-pick small{display:block;margin-top:5px;color:#586a67;font-weight:normal}
   .p30-token{display:inline;background:none;border:0;padding:0;color:inherit;font:inherit;line-height:inherit;border-radius:0;text-align:left;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;min-height:0}
   .p30-list article{background:white;border:1px solid var(--line);border-radius:16px;padding:14px}.p30-list article h3{font-size:16px;margin:0}.p30-list article p[lang]{font-size:19px;line-height:1.6}.p30-actions{display:flex;flex-wrap:wrap;gap:6px}.p30-list .p30-actions button{width:auto;min-height:44px;font-size:14px}.p30-list .p30-token{width:auto}.p30-search input,.p30-lookup{display:block;width:100%;box-sizing:border-box;min-height:44px;margin:8px 0}.p30-dictionary{display:block;padding:10px 0}.p30-dictionary[hidden]{display:none}
   .p30-list{padding-left:26px}.p30-list li{padding:5px 0}.p30-list button{text-align:left;width:100%}
@@ -235,7 +236,7 @@
       <p id="p30HomeProgress" class="stat"></p>
       <button type="button" class="big" id="p30Start" data-pr="start">今日の練習を始める</button>
       <p id="p30HomeNote"></p>
-      <button type="button" class="big" data-pr="catalog">トップ30から選んで練習</button><details><summary>私の30の会話と進み具合</summary><p>最初の10を別の日にも返せたら、20、30へ進みます。自分の言葉で伝わればOKです。</p><div id="p30Catalog"></div></details>
+      <button type="button" class="big" data-pr="catalog">トップ30から選んで練習</button><details><summary>私の30の会話と進み具合</summary><p>項目を押すと、どの会話もすぐ練習できます。「今日の練習」は最初の10から順に進みます。</p><div id="p30Catalog"></div></details>
     </div>
     <details class="library" id="homeMore"><summary>ほかの練習・設定</summary>
     <div class="home-tiles" id="homeTiles">

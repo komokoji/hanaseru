@@ -20,7 +20,7 @@ function home(){
  document.getElementById('p30HomeProgress').textContent='まずはトップ'+limit+' · 別の日にも返せた '+n+' / '+limit+'（自己評価）';
  document.getElementById('p30Start').textContent=pending?'今日の練習を続ける':'今日の練習を始める';
  document.getElementById('p30HomeNote').textContent=storageError?'進捗を保存できません。練習画面で確認してください。':'1回3つのやり取り。途中で終えても、続きから。';
- document.getElementById('p30Catalog').innerHTML=[10,20,30].map((end,i)=>'<h3>'+['トップ10：会話の土台','トップ20：診療で使う','トップ30：本・仕事・旅先'][i]+'</h3><ol start="'+(i*10+1)+'">'+items.slice(i*10,end).map(x=>'<li>'+esc(x.title)+' <small>'+esc(status(x.id))+'</small></li>').join('')+'</ol>').join('');
+ document.getElementById('p30Catalog').innerHTML=[10,20,30].map((end,i)=>'<h3>'+['トップ10：会話の土台','トップ20：診療で使う','トップ30：本・仕事・旅先'][i]+'</h3><ol start="'+(i*10+1)+'">'+items.slice(i*10,end).map((x,j)=>'<li><button type="button" class="p30-progress-pick" data-pr="pick" data-index="'+(i*10+j)+'"><span>'+esc(x.title)+' →</span><small>'+esc(status(x.id))+'</small></button></li>').join('')+'</ol>').join('');
 }
 function button(action,label,kind='big'){return '<button type="button" class="'+kind+'" data-pr="'+action+'">'+label+'</button>';}
 function open(extra){stopPractice();freeIndex=null;catalogMode=false;roleMode=false;H.openSection('priority');C.begin(state,ids,C.today(),extra);save();render();}
@@ -108,7 +108,7 @@ document.addEventListener('click',e=>{
  }
  if(a==='list-stop'){stopPractice();return;}
  if(a==='list-play'||a==='list-repeat'){const it=items[Number(b.dataset.index)];play(source(it).turn.en,a==='list-repeat');return;}
- if(a==='pick'||a==='list-role'){stopPractice();catalogMode=false;roleMode=a==='list-role';freeIndex=Number(b.dataset.index);render();if(roleMode)play(source(items[freeIndex]).turn.heard);return;}
+ if(a==='pick'||a==='list-role'){stopPractice();H.openSection('priority');catalogMode=false;roleMode=a==='list-role';freeIndex=Number(b.dataset.index);render();if(roleMode)play(source(items[freeIndex]).turn.heard);return;}
 
  if(a==='start')return open(false);
  if(a==='extra')return open(true);
